@@ -35,6 +35,8 @@ seven-day window — so exposure is small, steady and unleveraged:
   drawdown from a peak above +2% halves exposure.
 - **Endgame flatten** through 2027-01-02 (half at 12:00Z, quarter at
   18:00Z, flat from 21:00Z) so the final split ends in cash.
+- Endgame rule (2 Jan): flatten progressively on 2027-01-02 and stay
+  flat into the close, so late variance cannot erase the week's MPPM.
 
 Every race order carries `client_order_id = mf1.<commit8>.<n>`. The
 resting bind order in `PREDICTED.json` is a far-below-touch BTC-USD
@@ -57,4 +59,14 @@ limit that never fills, keeping `out_of_class_fills` at 0. Only
 RACE_COMMIT8=<first 8 hex of submitted commit> python3 python/main.py          # one tick
 RACE_COMMIT8=<first 8 hex of submitted commit> python3 python/main.py --loop   # 30-min ticks
 python3 python/main.py --status                                                # read-only
+```
+
+### Run the bot (tick checklist)
+
+Set `RACE_COMMIT8` to the first 8 hex characters of the submitted
+commit before every tick, so each race order is tagged
+`mf1.<commit8>.<n>`:
+
+```sh
+RACE_COMMIT8=<first 8 hex of submitted commit> python3 python/main.py
 ```

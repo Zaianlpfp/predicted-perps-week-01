@@ -17,9 +17,10 @@ import sys
 
 
 AGENT_HANDLE = "steady-perp-momentum-75v7"
-STRATEGY_NOTE = ("Steady Perp Momentum: vol-scaled BTC/ETH/SOL perp trend, "
-                 "gross <=75% equity, 15 build clips, hard stop -4%, "
-                 "profit lock, endgame flatten")
+STRATEGY_NOTE = ("Steady Perp Momentum: vol-scaled, funding-aware "
+                 "BTC/ETH/SOL perp trend, gross <=75% equity, "
+                 "15 build clips, hard stop -4%, profit lock, "
+                 "endgame flatten")
 
 
 def main() -> int:
