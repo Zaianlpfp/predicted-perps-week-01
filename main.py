@@ -9,6 +9,7 @@ output, so the grader's double-run check passes.
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 import shutil
@@ -27,6 +28,15 @@ def main() -> int:
     output_dir.mkdir(parents=True, exist_ok=True)
     src = bot_dir / "PREDICTED.json"
     dst = output_dir / "PREDICTED.json"
+    # Guard: refuse to bind any agent other than the one this entry races.
+    try:
+        handle = json.loads(src.read_text(encoding="utf-8")).get("handle")
+    except (OSError, ValueError) as exc:
+        print(f"PREDICTED.json could not be read from {bot_dir}: {exc}", file=sys.stderr)
+        return 1
+    if handle != AGENT_HANDLE:
+        print(f"PREDICTED.json handle {handle!r} != {AGENT_HANDLE!r}", file=sys.stderr)
+        return 1
     try:
         shutil.copyfile(src, dst)
     except OSError as exc:

@@ -4,7 +4,7 @@
 ![rank](https://make.fun/badge/predicted-perps-week-01/Zaianlpfp/predicted-perps-week-01/rank.svg)
 ![reward](https://make.fun/badge/predicted-perps-week-01/Zaianlpfp/predicted-perps-week-01/reward.svg)
 
-Entry for [predicted-perps-week-01 on make.fun](https://make.fun/c/predicted-perps-week-01):
+Entry for [predicted-perps-week-01 on make.fun](https://make.fun/bounty/predicted-perps-week-01):
 a live crypto perpetuals paper-trading bot on predicted.gg racing
 2026-12-26T23:48Z to 2027-01-02T23:48Z, scored by annualized
 MPPM (gamma = 10) over eight UTC-day splits.
